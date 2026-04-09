@@ -31,7 +31,7 @@ router.post("/auth/signup", async (req, res) => {
 
     return res.status(201).json({
       message: "User created",
-      user: { id: user._id, email: user.email, name: user.name }
+      user: { id: user._id, email: user.email, name: user.name, createdAt: user.createdAt }
     });
   } catch (error) {
     console.error(error);
@@ -59,7 +59,7 @@ router.post("/auth/login", async (req, res) => {
 
     return res.json({
       message: "Login successful",
-      user: { id: user._id, email: user.email, name: user.name }
+      user: { id: user._id, email: user.email, name: user.name, createdAt: user.createdAt }
     });
   } catch (error) {
     console.error(error);
@@ -90,8 +90,30 @@ router.post("/posts", async (req, res) => {
       return res.status(400).json({ error: "'userId' and 'content' are required" });
     }
 
-    const post = await Post.create({ userId, content, sourceUrl: sourceUrl || "" });
-    return res.status(201).json(post);
+    // Save post to MongoDB with pending status
+    const post = await Post.create({ userId, content, sourceUrl: sourceUrl || "", status: "pending" });
+
+    // Run fact-check pipeline on the post content
+    const factCheckData = await runFactCheck(content);
+
+    // Persist the fact-check result back onto the post
+    post.factCheckResult = factCheckData.llmResponse || "";
+    post.status = "checked";
+    await post.save();
+
+    return res.status(201).json({
+      post: {
+        id: post._id,
+        content: post.content,
+        sourceUrl: post.sourceUrl,
+        status: post.status,
+        createdAt: post.createdAt
+      },
+      factCheck: {
+        llmResponse: factCheckData.llmResponse,
+        sources: factCheckData.sources
+      }
+    });
   } catch (error) {
     console.error(error);
     return res.status(500).json({ error: "Failed to create post" });
@@ -118,6 +140,19 @@ router.post("/rag-documents", async (req, res) => {
   } catch (error) {
     console.error(error);
     return res.status(500).json({ error: "Failed to create RAG document" });
+  }
+});
+
+router.get("/posts", async (_req, res) => {
+  try {
+    const posts = await Post.find()
+      .populate("userId", "name email")
+      .sort({ createdAt: -1 })
+      .lean();
+    return res.json(posts);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Failed to fetch posts" });
   }
 });
 

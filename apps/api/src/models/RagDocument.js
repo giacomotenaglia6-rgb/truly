@@ -2,10 +2,11 @@ import mongoose from "mongoose";
 
 const RagDocumentSchema = new mongoose.Schema(
   {
-    title: { type: String, required: true },
-    sourceUrl: { type: String, required: true },
-    chunkText: { type: String, required: true },
-    metadata: { type: Object, default: {} }
+    title:     { type: String,   required: true },
+    sourceUrl: { type: String,   required: true },
+    chunkText: { type: String,   required: true },
+    embedding: { type: [Number], default: [] },
+    metadata:  { type: Object,   default: {} }
   },
   { timestamps: true }
 );

@@ -9,7 +9,8 @@ const PostSchema = new mongoose.Schema(
       type: String,
       enum: ["pending", "checked", "rejected"],
       default: "pending"
-    }
+    },
+    factCheckResult: { type: String, default: "" }
   },
   { timestamps: true }
 );

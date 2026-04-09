@@ -17,6 +17,17 @@ async function request(path, payload) {
   return data;
 }
 
+async function get(path) {
+  const response = await fetch(`${API_BASE_URL}${path}`);
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || "Request failed");
+  }
+
+  return data;
+}
+
 export function signUp({ email, name, password }) {
   return request("/auth/signup", { email, name, password });
 }
@@ -25,6 +36,10 @@ export function login({ email, password }) {
   return request("/auth/login", { email, password });
 }
 
-export async function factCheck(query) {
-  return request("/fact-check", { query });
+export function createPost({ userId, content, sourceUrl }) {
+  return request("/posts", { userId, content, sourceUrl });
+}
+
+export function getPosts() {
+  return get("/posts");
 }
