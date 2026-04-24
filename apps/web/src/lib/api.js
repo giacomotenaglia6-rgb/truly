@@ -41,6 +41,10 @@ export function resetPassword({ token, password }) {
   return request("/auth/reset-password", { token, password });
 }
 
+export function quickResetPasswordDev({ email, password }) {
+  return request("/auth/dev/quick-reset-password", { email, password });
+}
+
 export function createPost({ userId, content, topic, sourceUrl, sources, attachment, poll }) {
   return request("/posts", { userId, content, topic, sourceUrl, sources, attachment, poll });
 }
@@ -63,12 +67,63 @@ export function voteOnPoll({ postId, userId, optionIndex }) {
   return request(`/posts/${encodeURIComponent(postId)}/poll-votes`, { userId, optionIndex });
 }
 
-export function getPosts() {
+export function togglePostLike({ postId, userId }) {
+  return request(`/posts/${encodeURIComponent(postId)}/likes`, { userId });
+}
+
+export function addPostComment({ postId, userId, content }) {
+  return request(`/posts/${encodeURIComponent(postId)}/comments`, { userId, content });
+}
+
+export function sharePost({ postId, userId }) {
+  return request(`/posts/${encodeURIComponent(postId)}/shares`, { userId });
+}
+
+export function updateUserProfile({ userId, requesterUserId, email, name, surname, jobTitle, birthDate, password, profilePhoto, removeProfilePhoto }) {
+  return send(`/users/${encodeURIComponent(userId)}`, {
+    method: "PUT",
+    payload: { requesterUserId, email, name, surname, jobTitle, birthDate, password, profilePhoto, removeProfilePhoto }
+  });
+}
+
+export function requestAccountVerification({ userId, requesterUserId }) {
+  return request(`/users/${encodeURIComponent(userId)}/verify-request`, { requesterUserId });
+}
+
+export function getPosts(topic) {
+  if (topic) {
+    return get(`/posts?topic=${encodeURIComponent(topic)}`);
+  }
+
   return get("/posts");
+}
+
+export function getSearchResults(query) {
+  return get(`/search?q=${encodeURIComponent(query)}`);
+}
+
+export function getPost(postId) {
+  return get(`/posts/${encodeURIComponent(postId)}`);
+}
+
+export function getPostAttachment(postId) {
+  return get(`/posts/${encodeURIComponent(postId)}/attachment`);
 }
 
 export function getUserProfile(userId) {
   return get(`/users/${encodeURIComponent(userId)}`);
+}
+
+export function getUserProfileForViewer(userId, viewerUserId) {
+  if (!viewerUserId) {
+    return getUserProfile(userId);
+  }
+
+  return get(`/users/${encodeURIComponent(userId)}?viewerUserId=${encodeURIComponent(viewerUserId)}`);
+}
+
+export function toggleProfileFollow({ userId, followerUserId }) {
+  return request(`/users/${encodeURIComponent(userId)}/followers`, { followerUserId });
 }
 
 export function getUsers() {

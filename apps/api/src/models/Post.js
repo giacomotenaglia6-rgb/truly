@@ -27,6 +27,15 @@ const PostSchema = new mongoose.Schema(
         }
       ]
     },
+    likes: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+    comments: [
+      {
+        userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+        content: { type: String, required: true, trim: true },
+        createdAt: { type: Date, default: Date.now }
+      }
+    ],
+    shareCount: { type: Number, default: 0 },
     status: {
       type: String,
       enum: ["pending", "checked", "rejected"],
@@ -36,5 +45,8 @@ const PostSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+PostSchema.index({ createdAt: -1 });
+PostSchema.index({ userId: 1, createdAt: -1 });
 
 export const Post = mongoose.model("Post", PostSchema);

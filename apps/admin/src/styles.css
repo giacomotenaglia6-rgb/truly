@@ -1,0 +1,269 @@
+:root {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #172033;
+  background:
+    radial-gradient(circle at top left, rgba(197, 219, 255, 0.75), transparent 34%),
+    linear-gradient(180deg, #f6f8fc 0%, #e7edf8 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(23, 32, 51, 0.16);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #172033;
+}
+
+.admin-auth-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.admin-auth-card {
+  width: min(100%, 460px);
+  padding: 32px;
+  border: 1px solid rgba(23, 32, 51, 0.09);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 60px rgba(23, 32, 51, 0.11);
+  backdrop-filter: blur(10px);
+}
+
+.admin-auth-title {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 0.96;
+}
+
+.admin-auth-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.admin-auth-field {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-auth-field span {
+  font-size: 0.9rem;
+  color: #44536f;
+}
+
+.admin-auth-submit {
+  margin-top: 6px;
+}
+
+.admin-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 24px 56px;
+  display: grid;
+  gap: 24px;
+}
+
+.admin-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+}
+
+.admin-kicker {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #44536f;
+}
+
+.admin-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  line-height: 0.95;
+}
+
+.admin-copy {
+  max-width: 720px;
+  margin: 14px 0 0;
+  color: #53627d;
+  font-size: 1rem;
+}
+
+.admin-session-copy {
+  margin: 14px 0 0;
+  color: #53627d;
+}
+
+.admin-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.refresh-button,
+.verify-button,
+.admin-logout-button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #172033;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.refresh-button:disabled,
+.verify-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.admin-logout-button {
+  background: transparent;
+  border: 1px solid rgba(23, 32, 51, 0.18);
+  color: #172033;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.summary-card,
+.admin-table-card {
+  padding: 20px;
+  border: 1px solid rgba(23, 32, 51, 0.09);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 18px 50px rgba(23, 32, 51, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.summary-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #5f6f8b;
+  font-size: 0.92rem;
+}
+
+.summary-value {
+  font-size: 2rem;
+}
+
+.admin-error,
+.admin-success,
+.admin-muted,
+.admin-section-copy {
+  margin: 0;
+}
+
+.admin-error {
+  color: #b42318;
+}
+
+.admin-success {
+  color: #0f766e;
+}
+
+.admin-table-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.admin-section-title {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+}
+
+.admin-section-copy,
+.admin-muted {
+  color: #5f6f8b;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table th,
+.users-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(23, 32, 51, 0.08);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.users-table th {
+  color: #5f6f8b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.status-pill {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  border: 1px solid transparent;
+}
+
+.status-not-verified {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.status-pending {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.status-verified {
+  background: #ecfdf3;
+  color: #027a48;
+}
+
+@media (max-width: 900px) {
+  .admin-hero,
+  .summary-grid {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .admin-hero {
+    align-items: start;
+  }
+
+  .admin-hero-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -4,12 +4,16 @@
   "private": true,
   "workspaces": [
     "apps/api",
-    "apps/web"
+    "apps/web",
+    "apps/admin"
   ],
   "scripts": {
     "dev": "concurrently \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
     "dev:api": "npm run dev -w apps/api",
     "dev:web": "npm run dev -w apps/web",
+    "dev:admin": "npm run dev -w apps/admin",
+    "sync:admin-roles": "node scripts/syncAdminRoles.mjs",
+    "normalize:user-emails": "node scripts/normalizeUserEmails.mjs",
     "ingest": "cd data && node ingest.js"
   },
   "devDependencies": {
